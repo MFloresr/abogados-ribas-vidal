@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEquipo } from '../lib/contenido';
+
+const equipo = await getEquipo();
+---
+
+<Base titulo="El equipo" descripcion="Abogados de Ribas & Vidal: áreas, idiomas y colegiación.">
+  <div class="contenedor cabecera-pagina">
+    <h1>El equipo</h1>
+    <p>Cuatro abogados colegiados que se reparten los casos por especialidad.</p>
+  </div>
+  <section class="clausula" style="border-top:0;padding-top:20px">
+    <div class="contenedor">
+      <div class="equipo">
+        {equipo.map((p) => (
+          <article class="persona">
+            <span class="persona__iniciales" aria-hidden="true">{p.data.nombre.split(' ').map((x) => x[0]).join('')}</span>
+            <div><h2>{p.data.nombre}</h2><p class="cargo">{p.data.cargo}</p><p class="letra-pequena" style="margin:0">{p.data.colegiado}<br />{p.data.idiomas}</p></div>
+            <div><p style="margin:0 0 6px"><strong>{p.data.areas}</strong></p><p style="margin:0">{p.data.texto}</p></div>
+          </article>
+        ))}
+      </div>
+      <p class="nota-deonto" style="margin-top:20px">Los nombres, perfiles y números de colegiación son de ejemplo. El cliente los sustituye por los reales: la ley exige identificar a los abogados y su colegio.</p>
+    </div>
+  </section>
+</Base>

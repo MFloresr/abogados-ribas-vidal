@@ -1,0 +1,45 @@
+{
+ "nombre": "Familia",
+ "orden": 1,
+ "foto": "../../assets/fotos/balanza.jpg",
+ "fotoAlt": "Estatua de la justicia con los ojos vendados, la espada y la balanza, entre ramas de árbol",
+ "resumen": "Divorcios, custodia, pensiones y convivencia. Buscamos primero el acuerdo, y el juicio solo cuando no queda otra.",
+ "queHacemos": [
+  "Divorcios y separaciones, de mutuo acuerdo o contenciosos",
+  "Guarda y custodia, régimen de visitas y pensión de alimentos",
+  "Modificación de medidas cuando cambian las circunstancias",
+  "Parejas de hecho y liquidación de bienes"
+ ],
+ "cuandoAcudir": [
+  "Antes de firmar un convenio sin que nadie lo haya revisado",
+  "Cuando el otro progenitor incumple lo pactado",
+  "Cuando cambia el trabajo, la vivienda o los ingresos de alguno de los dos"
+ ],
+ "documentos": [
+  "Libro de familia y DNI de ambos",
+  "Certificado de matrimonio o inscripción de pareja de hecho",
+  "Últimas declaraciones de la renta y nóminas",
+  "Escrituras o contrato de la vivienda y datos de hipotecas",
+  "Convenios o sentencias anteriores, si existen"
+ ],
+ "plazos": [
+  "No hay un plazo para divorciarse, pero sí para reclamar pensiones y para recurrir una sentencia: consulta cuanto antes."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Divorcio de mutuo acuerdo",
+   "desde": 700,
+   "incluye": "Convenio regulador y tramitación ante el juzgado o notario."
+  },
+  {
+   "concepto": "Divorcio contencioso",
+   "desde": 1800,
+   "incluye": "Demanda y asistencia hasta la sentencia en primera instancia."
+  },
+  {
+   "concepto": "Modificación de medidas",
+   "desde": 900,
+   "incluye": "Demanda y vista, según cada caso."
+  }
+ ]
+}

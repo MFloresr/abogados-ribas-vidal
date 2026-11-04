@@ -1,0 +1,168 @@
+[
+ {
+  "id": "s1",
+  "texto": "Me han despedido",
+  "area": "laboral",
+  "prisa": true,
+  "aviso": "Tienes solo 20 días hábiles para impugnar el despido. No firmes nada que no entiendas.",
+  "documentos": [
+   "Carta de despido",
+   "Contrato y nóminas",
+   "Vida laboral"
+  ],
+  "siguiente": "Pide consulta urgente: te atendemos en 24 horas."
+ },
+ {
+  "id": "s2",
+  "texto": "Mi empresa me debe dinero o me ha bajado el sueldo",
+  "area": "laboral",
+  "prisa": false,
+  "aviso": "Tienes un año para reclamar las cantidades desde que se debían, pero cuanto antes, mejor.",
+  "documentos": [
+   "Nóminas",
+   "Contrato",
+   "Mensajes sobre el impago"
+  ],
+  "siguiente": "Reúne los papeles y pide consulta."
+ },
+ {
+  "id": "s3",
+  "texto": "Quiero separarme o divorciarme",
+  "area": "familia",
+  "prisa": false,
+  "aviso": "No hay prisa legal, pero conviene hablar antes de tomar decisiones que afecten a hijos o vivienda.",
+  "documentos": [
+   "Libro de familia",
+   "Nóminas y declaración de la renta",
+   "Datos de la vivienda e hipotecas"
+  ],
+  "siguiente": "Pide consulta para ver si es posible un acuerdo."
+ },
+ {
+  "id": "s4",
+  "texto": "Mi ex no cumple la pensión o el régimen de visitas",
+  "area": "familia",
+  "prisa": false,
+  "aviso": "El incumplimiento se puede reclamar, y las pensiones atrasadas también. Guarda todos los justificantes.",
+  "documentos": [
+   "Sentencia o convenio",
+   "Justificantes de pagos",
+   "Mensajes con el otro progenitor"
+  ],
+  "siguiente": "Pide consulta para ver cómo reclamarlo."
+ },
+ {
+  "id": "s5",
+  "texto": "Me ha llegado una demanda de desahucio",
+  "area": "vivienda",
+  "prisa": true,
+  "aviso": "Los plazos para contestar son muy cortos. Acude el mismo día con la notificación.",
+  "documentos": [
+   "Notificación del juzgado",
+   "Contrato de alquiler",
+   "Recibos de pago"
+  ],
+  "siguiente": "Pide consulta urgente."
+ },
+ {
+  "id": "s6",
+  "texto": "Mi casero no me devuelve la fianza",
+  "area": "vivienda",
+  "prisa": false,
+  "aviso": "Se puede reclamar por escrito y, si no responde, en el juzgado.",
+  "documentos": [
+   "Contrato",
+   "Justificante de la fianza",
+   "Fotos del estado de la vivienda al salir"
+  ],
+  "siguiente": "Pide consulta para enviar el requerimiento."
+ },
+ {
+  "id": "s7",
+  "texto": "Va a firmar un alquiler o una compra y quiero que lo revisen",
+  "area": "vivienda",
+  "prisa": false,
+  "aviso": "Revisarlo antes de firmar es mucho más barato que corregirlo después.",
+  "documentos": [
+   "Contrato o borrador",
+   "Datos de la vivienda"
+  ],
+  "siguiente": "Envía el borrador y te damos un presupuesto."
+ },
+ {
+  "id": "s8",
+  "texto": "Ha fallecido un familiar y hay herencia",
+  "area": "herencias",
+  "prisa": false,
+  "aviso": "Antes de tocar cuentas o vender bienes, hay que saber qué se hereda. El impuesto tiene plazo de seis meses.",
+  "documentos": [
+   "Certificado de defunción",
+   "Certificado de últimas voluntades",
+   "Lista de bienes y deudas"
+  ],
+  "siguiente": "Pide consulta para ordenar los trámites."
+ },
+ {
+  "id": "s9",
+  "texto": "Quiero hacer testamento",
+  "area": "herencias",
+  "prisa": false,
+  "aviso": "Es sencillo y evita problemas a la familia. Antes de ir al notario conviene preparar el reparto.",
+  "documentos": [
+   "DNI",
+   "Lista de bienes",
+   "Datos de herederos"
+  ],
+  "siguiente": "Pide consulta para prepararlo."
+ },
+ {
+  "id": "s10",
+  "texto": "Me deben dinero (facturas, préstamo, contrato)",
+  "area": "reclamaciones",
+  "prisa": false,
+  "aviso": "Las deudas prescriben; el plazo depende de su tipo. Un requerimiento escrito a tiempo lo interrumpe.",
+  "documentos": [
+   "Contrato o factura",
+   "Mensajes de reclamación",
+   "Justificantes"
+  ],
+  "siguiente": "Pide consulta para enviar un requerimiento."
+ },
+ {
+  "id": "s11",
+  "texto": "Mi banco o aseguradora me ha rechazado una reclamación",
+  "area": "reclamaciones",
+  "prisa": false,
+  "aviso": "Antes de ir al juzgado se puede acudir al servicio de atención al cliente y al Banco de España o la DGSFP.",
+  "documentos": [
+   "Contrato",
+   "Reclamación y respuesta",
+   "Documentos del siniestro, si es un seguro"
+  ],
+  "siguiente": "Pide consulta para ver la mejor vía."
+ },
+ {
+  "id": "s12",
+  "texto": "Necesito arreglar mis papeles de residencia",
+  "area": "extranjeria",
+  "prisa": false,
+  "aviso": "Los requisitos cambian con frecuencia: confírmalos antes de presentar nada.",
+  "documentos": [
+   "Pasaporte",
+   "Empadronamiento",
+   "Contrato de trabajo o medios económicos"
+  ],
+  "siguiente": "Pide consulta para estudiar tu caso."
+ },
+ {
+  "id": "s13",
+  "texto": "No sé qué tipo de caso es",
+  "area": "reclamaciones",
+  "prisa": false,
+  "aviso": "No pasa nada. Cuéntanos qué te pasa y te derivamos al abogado adecuado.",
+  "documentos": [
+   "Todo lo que tengas relacionado con el asunto"
+  ],
+  "siguiente": "Pide consulta y lo vemos juntos."
+ }
+]

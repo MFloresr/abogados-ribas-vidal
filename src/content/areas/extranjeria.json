@@ -1,0 +1,44 @@
+{
+ "nombre": "Extranjería",
+ "orden": 6,
+ "foto": "../../assets/fotos/palau-bcn.jpg",
+ "fotoAlt": "Entrada del Palau de Justícia de Barcelona entre plátanos",
+ "resumen": "Permisos de residencia, arraigo, reagrupación y nacionalidad. Acompañamos todo el trámite.",
+ "queHacemos": [
+  "Autorizaciones de residencia y trabajo",
+  "Arraigo, reagrupación familiar y renovaciones",
+  "Nacionalidad española",
+  "Recursos contra denegaciones"
+ ],
+ "cuandoAcudir": [
+  "Antes de presentar una solicitud que no se pueda corregir",
+  "Si te han denegado un permiso",
+  "Si tu permiso va a caducar"
+ ],
+ "documentos": [
+  "Pasaporte y tarjeta actual",
+  "Certificado de empadronamiento",
+  "Contratos de trabajo o medios económicos",
+  "Antecedentes penales y documentos del país de origen"
+ ],
+ "plazos": [
+  "Las renovaciones se pueden pedir 60 días antes y hasta 90 después del vencimiento: no esperes al último día. Los requisitos cambian: confírmalos en la consulta."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Renovación",
+   "desde": 180,
+   "incluye": "Preparación y presentación del expediente."
+  },
+  {
+   "concepto": "Arraigo o reagrupación",
+   "desde": 450,
+   "incluye": "Estudio, expediente y seguimiento."
+  },
+  {
+   "concepto": "Nacionalidad",
+   "desde": 380,
+   "incluye": "Expediente, exámenes y seguimiento."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q1",
+  "tema": "consulta",
+  "pregunta": "¿Cuánto cuesta la primera consulta?",
+  "respuesta": "60 €, que se descuentan de los honorarios si nos encargas el asunto. Para las urgencias (por ejemplo, un despido) la consulta es el mismo día. [El cliente fija sus tarifas.]"
+ },
+ {
+  "id": "q2",
+  "tema": "consulta",
+  "pregunta": "¿Qué debo llevar a la primera consulta?",
+  "respuesta": "Los documentos que tengas del asunto (contratos, cartas, mensajes) y tu DNI. La guía «¿Qué necesito?» te dice qué traer según tu situación."
+ },
+ {
+  "id": "q3",
+  "tema": "consulta",
+  "pregunta": "¿Lo que cuento es confidencial?",
+  "respuesta": "Sí. Los abogados estamos obligados por ley al secreto profesional, incluso si finalmente no nos encargas el asunto."
+ },
+ {
+  "id": "q4",
+  "tema": "honorarios",
+  "pregunta": "¿Cómo calculáis los honorarios?",
+  "respuesta": "Te damos un presupuesto por escrito antes de empezar, con lo que incluye y lo que no. Los precios de la web son orientativos y «desde»."
+ },
+ {
+  "id": "q5",
+  "tema": "honorarios",
+  "pregunta": "¿Puedo pagar a plazos?",
+  "respuesta": "Sí. Podemos fraccionar los honorarios en cuotas mensuales. [El cliente decide su política.]"
+ },
+ {
+  "id": "q6",
+  "tema": "honorarios",
+  "pregunta": "¿Tengo derecho a justicia gratuita?",
+  "respuesta": "Si tus ingresos son bajos, puedes pedir la asistencia jurídica gratuita en el Colegio de la Abogacía. Te explicamos los requisitos y cómo solicitarla."
+ },
+ {
+  "id": "q7",
+  "tema": "general",
+  "pregunta": "¿Garantizáis un resultado?",
+  "respuesta": "No. Ningún abogado puede hacerlo: el resultado depende de los hechos, de las pruebas y de un tercero que decide. Sí nos comprometemos a explicarte con claridad tus opciones y tus riesgos."
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "despido",
+  "nombre": "Impugnar un despido",
+  "desde": "Fecha en que recibiste la carta de despido",
+  "cantidad": 20,
+  "unidad": "habiles",
+  "norma": "Estatuto de los Trabajadores, art. 59.3",
+  "nota": "Cuentan los días hábiles (lunes a viernes). Si hay un festivo en medio, el plazo se alarga un día: esta calculadora solo descuenta sábados y domingos."
+ },
+ {
+  "id": "salarios",
+  "nombre": "Reclamar salarios o cantidades a la empresa",
+  "desde": "Fecha en que se debieron pagar",
+  "cantidad": 1,
+  "unidad": "anos",
+  "norma": "Estatuto de los Trabajadores, art. 59.2",
+  "nota": "Cada nómina impagada tiene su propio plazo de un año."
+ },
+ {
+  "id": "sucesiones",
+  "nombre": "Presentar el impuesto de sucesiones",
+  "desde": "Fecha del fallecimiento",
+  "cantidad": 6,
+  "unidad": "meses",
+  "norma": "Normativa del impuesto de sucesiones",
+  "nota": "Se puede pedir una prórroga de otros seis meses antes de que termine el plazo."
+ }
+]

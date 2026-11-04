@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPlazos } from '../lib/contenido';
+
+const plazos = await getPlazos();
+const datos = plazos.map((p) => ({ id: p.id, ...p.data }));
+---
+
+<Base titulo="Calculadora de plazos legales" descripcion="Calcula hasta cuándo puedes impugnar un despido, reclamar salarios o presentar el impuesto de sucesiones. Orientativa: confirma siempre con un abogado.">
+  <div class="contenedor cabecera-pagina">
+    <h1>Plazos</h1>
+    <p>Algunos derechos caducan en pocos días. Calcula tu fecha límite y confírmala con un abogado.</p>
+  </div>
+  <section class="clausula" style="border-top:0;padding-top:20px">
+    <div class="contenedor">
+      <form class="plazos" id="plazos" data-plazos={JSON.stringify(datos)} aria-label="Calculadora de plazos">
+        <div class="plazos__campos">
+          <div><label for="p-tipo">¿Qué plazo quieres calcular?</label><select id="p-tipo">{plazos.map((p) => <option value={p.id}>{p.data.nombre}</option>)}</select></div>
+          <div><label for="p-fecha" id="l-fecha">Fecha</label><input id="p-fecha" type="date" /></div>
+          <p class="ayuda" id="p-nota"></p>
+        </div>
+        <div class="plazos__salida" aria-live="polite">
+          <p style="margin:0;font-variant:small-caps;letter-spacing:0.15em;color:#e8d7a8" id="p-etq">Fecha límite</p>
+          <p class="fecha" id="p-resultado">–</p>
+          <p class="quedan" id="p-quedan"></p>
+          <p class="letra-pequena" id="p-norma"></p>
+          <p style="font-size:0.95rem;margin:0">Es una estimación orientativa. Los plazos pueden variar según tu caso, los festivos y cómo se haya notificado. <strong>Si el plazo está cerca, consulta hoy.</strong></p>
+          <p style="margin-top:16px"><a class="btn btn--latón" href="/primera-consulta/">Pedir consulta urgente</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type P = { id: string; nombre: string; desde: string; cantidad: number; unidad: 'habiles' | 'meses' | 'anos'; norma: string; nota: string };
+  const f = document.getElementById('plazos') as HTMLFormElement;
+  const P: P[] = JSON.parse(f.dataset.plazos || '[]');
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fmt = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const deISO = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const aISO = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  function limite(inicio: Date, p: P): Date {
+    const d = new Date(inicio);
+    if (p.unidad === 'habiles') {
+      let n = 0;
+      while (n < p.cantidad) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) n++; }
+      return d;
+    }
+    if (p.unidad === 'meses') { const dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + p.cantidad); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); }
+    else { const dia = d.getDate(), m = d.getMonth(); d.setDate(1); d.setFullYear(d.getFullYear() + p.cantidad); d.setMonth(m); d.setDate(Math.min(dia, new Date(d.getFullYear(), m + 1, 0).getDate())); }
+    // si cae en sábado o domingo, pasa al lunes siguiente (regla general de cómputo)
+    while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function calcular() {
+    const p = P.find((x) => x.id === $<HTMLSelectElement>('p-tipo').value)!;
+    $('l-fecha').textContent = p.desde;
+    $('p-nota').textContent = p.nota;
+    $('p-norma').textContent = p.norma;
+    const v = $<HTMLInputElement>('p-fecha').value;
+    if (!v) { $('p-resultado').textContent = '–'; $('p-quedan').textContent = 'Indica la fecha para calcular.'; $('p-quedan').removeAttribute('data-estado'); return; }
+    const fin = limite(deISO(v), p);
+    const hoy = new Date(); const h0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const dias = Math.round((fin.getTime() - h0.getTime()) / 864e5);
+    $('p-resultado').textContent = fmt.format(fin);
+    const q = $('p-quedan');
+    if (dias < 0) { q.dataset.estado = 'vencido'; q.textContent = `Según este cálculo, el plazo venció hace ${-dias} ${-dias === 1 ? 'día' : 'días'}. Consulta igualmente: a veces hay excepciones.`; }
+    else { q.dataset.estado = dias <= 7 ? 'urgente' : 'ok'; q.textContent = dias === 0 ? 'Vence hoy.' : `Quedan ${dias} ${dias === 1 ? 'día' : 'días'}${dias <= 7 ? ': no esperes.' : '.'}`; }
+  }
+  f.addEventListener('change', calcular);
+  f.addEventListener('input', calcular);
+  const hoy = new Date(); $<HTMLInputElement>('p-fecha').max = aISO(new Date(hoy.getFullYear() + 1, 0, 1));
+  calcular();
+  (window as unknown as { _calc: unknown })._calc = null;
+</script>

@@ -1,0 +1,45 @@
+{
+ "nombre": "Laboral",
+ "orden": 2,
+ "foto": "../../assets/fotos/contrato.jpg",
+ "fotoAlt": "Un contrato impreso con una pluma estilográfica encima, a la luz de una lámpara",
+ "resumen": "Despidos, reclamaciones de salario y accidentes laborales. Hay plazos muy cortos: no esperes.",
+ "queHacemos": [
+  "Impugnación de despidos y sanciones",
+  "Reclamación de salarios, horas extra y finiquitos",
+  "Accidentes de trabajo y enfermedades profesionales",
+  "Revisión de contratos y de condiciones laborales"
+ ],
+ "cuandoAcudir": [
+  "El mismo día que recibas una carta de despido",
+  "Si te han bajado el sueldo o cambiado las condiciones sin tu acuerdo",
+  "Si te deben nóminas o vacaciones"
+ ],
+ "documentos": [
+  "Carta de despido, si la hay",
+  "Contrato y últimas nóminas",
+  "Vida laboral",
+  "Mensajes o correos relevantes con la empresa"
+ ],
+ "plazos": [
+  "Despido: 20 días hábiles para impugnarlo, contados desde que lo recibes.",
+  "Reclamación de cantidades: un año desde que se debían."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Impugnación de despido",
+   "desde": 450,
+   "incluye": "Papeleta de conciliación y demanda."
+  },
+  {
+   "concepto": "Reclamación de cantidad",
+   "desde": 300,
+   "incluye": "Reclamación previa y, si procede, demanda."
+  },
+  {
+   "concepto": "Accidente de trabajo",
+   "desde": 600,
+   "incluye": "Estudio del caso y reclamación."
+  }
+ ]
+}

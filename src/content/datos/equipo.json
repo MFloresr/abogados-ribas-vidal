@@ -1,0 +1,38 @@
+[
+ {
+  "id": "ines-ribas",
+  "nombre": "Inés Ribas",
+  "cargo": "Socia fundadora",
+  "areas": "Familia y herencias",
+  "texto": "Veinte años en los juzgados de familia. Dice que el mejor divorcio es el que termina en una sola reunión.",
+  "colegiado": "Col. ICAB [n.º de ejemplo]",
+  "idiomas": "Catalán, castellano e inglés"
+ },
+ {
+  "id": "pau-vidal",
+  "nombre": "Pau Vidal",
+  "cargo": "Socio fundador",
+  "areas": "Laboral y reclamaciones",
+  "texto": "Especialista en derecho laboral. Atiende a quien ha perdido el trabajo con la agenda abierta.",
+  "colegiado": "Col. ICAB [n.º de ejemplo]",
+  "idiomas": "Catalán, castellano y francés"
+ },
+ {
+  "id": "nuria-casas",
+  "nombre": "Núria Casas",
+  "cargo": "Abogada",
+  "areas": "Vivienda y alquiler",
+  "texto": "Lleva desahucios e inquilinos desde el principio de su carrera. Le gusta evitar el juicio.",
+  "colegiado": "Col. ICAB [n.º de ejemplo]",
+  "idiomas": "Catalán y castellano"
+ },
+ {
+  "id": "omar-benali",
+  "nombre": "Omar Benali",
+  "cargo": "Abogado",
+  "areas": "Extranjería",
+  "texto": "Trabaja con familias de once países. Cada expediente es distinto y le gusta explicarlo en el idioma de la persona.",
+  "colegiado": "Col. ICAB [n.º de ejemplo]",
+  "idiomas": "Castellano, árabe, francés e inglés"
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "nombre": "Herencias",
+ "orden": 4,
+ "foto": "../../assets/fotos/libros-raros.jpg",
+ "fotoAlt": "Estantería de madera con libros antiguos de derecho encuadernados en piel",
+ "resumen": "Testamentos, aceptación de herencias, impuestos y reparto entre herederos, con calma y por escrito.",
+ "queHacemos": [
+  "Testamentos y planificación de la sucesión",
+  "Aceptación y adjudicación de herencias",
+  "Impuesto de sucesiones y plusvalía",
+  "Conflictos entre herederos"
+ ],
+ "cuandoAcudir": [
+  "Tras un fallecimiento, antes de tocar cuentas o vender bienes",
+  "Si quieres hacer testamento",
+  "Si hay desacuerdos entre herederos"
+ ],
+ "documentos": [
+  "Certificado de defunción",
+  "Certificado de últimas voluntades y copia del testamento",
+  "Libro de familia",
+  "Lista de bienes, cuentas y deudas"
+ ],
+ "plazos": [
+  "Impuesto de sucesiones: seis meses desde el fallecimiento (con posibilidad de prórroga si se solicita a tiempo)."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Testamento",
+   "desde": 120,
+   "incluye": "Asesoramiento y redacción previa a la notaría."
+  },
+  {
+   "concepto": "Aceptación de herencia",
+   "desde": 700,
+   "incluye": "Gestión completa con notaría, impuestos y registro."
+  },
+  {
+   "concepto": "Partición con desacuerdo",
+   "desde": 1500,
+   "incluye": "Mediación y, si es necesario, demanda."
+  }
+ ]
+}

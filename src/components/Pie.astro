@@ -1,0 +1,48 @@
+---
+import { menu, sitio } from '../lib/sitio';
+const { direccion: d } = sitio;
+---
+
+<footer class="pie">
+  <div class="pie__aviso">Web de demostración: el despacho, los letrados, los precios y los textos son de ejemplo y no constituyen asesoramiento jurídico.</div>
+  <div class="contenedor pie__contenido">
+    <div class="pie__rejilla">
+      <div>
+        <a class="logo" href="/" translate="no">Ribas &amp; Vidal<small>abogados · barcelona</small><span class="solo-lectores">, ir al inicio</span></a>
+        <p style="margin-top:14px;max-width:32ch">{sitio.eslogan}.</p>
+        <p>{d.calle}<br />{d.cp} {d.ciudad} ({d.provincia})</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href={`tel:${sitio.telefono}`}>{sitio.telefonoVisible}</a></li>
+          <li><a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+          <li><a href={`https://wa.me/${sitio.whatsapp}`}>WhatsApp</a></li>
+          <li><a href="/contacto/">Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Horario</h2>
+        <ul>
+          {sitio.horarios.map((h) => (
+            <li><strong>{h.etiqueta}</strong><br />{h.tramos.length ? h.tramos.map((t) => `${t.abre} a ${t.cierra}`).join(' y ') : 'Cerrado'}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Navegar</h2>
+        <ul>
+          {menu.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pie__colegio">Los abogados del despacho están colegiados en el Colegio de la Abogacía de Barcelona y se rigen por el Código Deontológico de la abogacía. La información de esta web es general y no sustituye a una consulta. [El cliente completa los datos de colegiación.]</p>
+    <div class="pie__bajo">
+      <span>© {new Date().getFullYear()} {sitio.nombre}</span>
+      <span>
+        <a href="/aviso-legal/">Aviso legal</a> · <a href="/condiciones-de-reserva/">Condiciones de la consulta</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a> · <a href="/creditos/">Créditos</a>
+      </span>
+    </div>
+  </div>
+</footer>

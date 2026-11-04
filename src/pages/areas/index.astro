@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAreas } from '../../lib/contenido';
+import { ORDINAL, euros } from '../../lib/util';
+
+const areas = await getAreas();
+---
+
+<Base titulo="Áreas de práctica" descripcion="Familia, laboral, vivienda y alquiler, herencias, reclamaciones y extranjería: en qué te podemos ayudar.">
+  <div class="contenedor cabecera-pagina">
+    <h1>Áreas</h1>
+    <p>Seis áreas de trabajo. En cada una te decimos qué hacemos, cuándo acudir, qué papeles reunir y cuánto cuesta.</p>
+  </div>
+  <section class="clausula" style="border-top:0;padding-top:24px">
+    <div class="contenedor">
+      <div class="areas">
+        {areas.map((a, i) => (
+          <div class="area">
+            <span class="n">{ORDINAL[i]}</span>
+            <h2 style="font-size:2.2rem"><a href={`/areas/${a.id}/`}>{a.data.nombre}</a></h2>
+            <p>{a.data.resumen}</p>
+            <span class="flecha" aria-hidden="true">→</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

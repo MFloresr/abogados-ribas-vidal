@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import Preguntas from '../components/Preguntas.astro';
+import { getAreas, getSituaciones } from '../lib/contenido';
+import { sitio } from '../lib/sitio';
+import { euros } from '../lib/util';
+
+const areas = await getAreas();
+const situaciones = await getSituaciones();
+const nombreArea = Object.fromEntries(areas.map((a) => [a.id, a.data.nombre]));
+const datos = situaciones.map((s) => ({ id: s.id, texto: s.data.texto, area: s.data.area, areaNombre: nombreArea[s.data.area], prisa: s.data.prisa, aviso: s.data.aviso, documentos: s.data.documentos, siguiente: s.data.siguiente }));
+---
+
+<Base titulo="Primera consulta: qué necesito" descripcion="Elige lo que te pasa y te decimos a qué área corresponde, si corre prisa y qué documentos reunir. Después, pide tu primera consulta.">
+  <div class="contenedor cabecera-pagina">
+    <h1>Primera consulta</h1>
+    <p>Elige lo que más se parezca a tu situación. Te orientamos en un minuto y, si quieres, pides cita.</p>
+  </div>
+
+  <section class="clausula" style="border-top:0;padding-top:20px">
+    <div class="contenedor guia" id="guia" data-situaciones={JSON.stringify(datos)}>
+      <div>
+        <fieldset style="border:0;padding:0;margin:0;min-width:0">
+          <legend style="font:500 2rem var(--f-titulo);margin-bottom:12px;padding:0">¿Qué te pasa?</legend>
+          <div class="situaciones">
+            {situaciones.map((s) => (
+              <label class="situacion"><input type="radio" name="situacion" value={s.id} /><span>{s.data.texto}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <aside class="dictamen" id="dictamen" aria-live="polite" aria-atomic="true">
+        <p class="etq">Orientación</p>
+        <h2>Elige una situación</h2>
+        <p>Aquí te diremos a qué área corresponde, si hay prisa y qué papeles reunir.</p>
+        <p class="nota-deonto" style="border:0;padding:0">Es información general y no sustituye una consulta con un abogado.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="clausula clausula--tinta" id="pedir">
+    <div class="contenedor dos dos--desigual" style="align-items:start">
+      <div>
+        <p class="num-clausula">Pedir primera consulta</p>
+        <h2>Cuéntanos lo justo</h2>
+        <p class="texto">Con tu nombre, un teléfono y el área basta. Te llamamos en un día laborable para fijar la hora. Las urgencias (por ejemplo, un despido) se atienden el mismo día.</p>
+        <ul class="lista">
+          <li>Primera consulta desde {euros(sitio.primeraConsulta)}; se descuenta si nos encargas el asunto.</li>
+          <li>Presencial, por teléfono o por videollamada.</li>
+          <li>Todo lo que cuentes está protegido por el secreto profesional.</li>
+        </ul>
+      </div>
+      <Formulario tipo="primera-consulta" boton="Pedir primera consulta" mensajeOk="Solicitud recibida. Te llamamos en un día laborable (el mismo día si es una urgencia).">
+        <div><label for="c-nombre">Nombre <span class="marca" aria-hidden="true">*</span></label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required /><p class="error" data-error-para="nombre"></p></div>
+        <div><label for="c-tel">Teléfono <span class="marca" aria-hidden="true">*</span></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,}" title="Escribe un teléfono de al menos 9 cifras" /><p class="error" data-error-para="telefono"></p></div>
+        <div>
+          <label for="c-area">Área <span class="marca" aria-hidden="true">*</span></label>
+          <select id="c-area" name="area" required><option value="">Elige…</option>{areas.map((a) => <option value={a.id}>{a.data.nombre}</option>)}<option value="otro">No lo sé</option></select><p class="error" data-error-para="area"></p>
+        </div>
+        <div>
+          <label for="c-modo">Cómo prefieres la consulta</label>
+          <select id="c-modo" name="modalidad"><option>Presencial</option><option>Por teléfono</option><option>Por videollamada</option></select>
+        </div>
+        <div class="ancho-total">
+          <label for="c-resumen">Resumen en una frase (opcional)</label>
+          <textarea id="c-resumen" name="resumen" maxlength="250" style="min-height:80px"></textarea>
+          <p class="ayuda">No escribas datos sensibles ni envíes documentos por aquí: los veremos en la consulta.</p>
+        </div>
+      </Formulario>
+    </div>
+  </section>
+
+  <section class="clausula"><div class="contenedor"><Preguntas tema="consulta" titulo="Sobre la primera consulta" /></div></section>
+</Base>
+
+<script>
+  type S = { id: string; texto: string; area: string; areaNombre: string; prisa: boolean; aviso: string; documentos: string[]; siguiente: string };
+  const raiz = document.getElementById('guia')!;
+  const S: S[] = JSON.parse(raiz.dataset.situaciones || '[]');
+  const out = document.getElementById('dictamen')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  raiz.addEventListener('change', () => {
+    const id = raiz.querySelector<HTMLInputElement>('input[name="situacion"]:checked')?.value;
+    const s = S.find((x) => x.id === id);
+    if (!s) return;
+    out.dataset.prisa = String(s.prisa);
+    out.innerHTML = `
+      <p class="etq">Área: ${esc(s.areaNombre)}</p>
+      <h2>${esc(s.texto)}</h2>
+      ${s.prisa ? `<p class="prisa">Hay plazo legal corto. ${esc(s.aviso)}</p>` : `<p>${esc(s.aviso)}</p>`}
+      <p><strong>Lleva, si lo tienes:</strong></p>
+      <ul>${s.documentos.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      <p>${esc(s.siguiente)}</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#pedir" data-area="${s.area}">Pedir consulta</a><a class="btn btn--linea" href="/areas/${s.area}/">Ver el área</a></p>
+      <p class="nota-deonto" style="border:0;padding:0;margin:0">Información general: no sustituye una consulta con un abogado.</p>`;
+    const sel = document.getElementById('c-area') as HTMLSelectElement;
+    if ([...sel.options].some((o) => o.value === s.area)) sel.value = s.area;
+  });
+  const a = new URLSearchParams(location.search).get('area');
+  const sel = document.getElementById('c-area') as HTMLSelectElement;
+  if (a && [...sel.options].some((o) => o.value === a)) sel.value = a;
+</script>

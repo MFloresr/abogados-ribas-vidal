@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../lib/sitio';
+---
+
+<Base titulo="Condiciones de la consulta" descripcion="Cómo funcionan las citas: confirmación, cambios, cancelaciones y retrasos." noindex>
+  <div class="contenedor cabecera-pagina"><h1>Condiciones de la consulta</h1></div>
+  <section class="seccion legal" style="padding-top:8px">
+    <div class="contenedor">
+      <p class="aviso aviso--demo" style="max-width:72ch">Plantilla de ejemplo. El cliente fija sus propias normas y su asesor las revisa antes de publicar.</p>
+      <h2>Cómo se pide</h2>
+      <p>Al enviar el formulario nos pides una cita; la consulta queda fijada cuando te llamamos y la confirmamos. Las urgencias (por ejemplo, un despido reciente) se atienden el mismo día.</p>
+      <h2>Qué incluye</h2>
+      <p>La primera consulta consiste en estudiar tu caso, informarte de las opciones y presupuestar. No genera una relación de asesoramiento permanente hasta que firmes una hoja de encargo.</p>
+      <h2>Honorarios</h2>
+      <p>La primera consulta tiene un precio indicado en la web, que se descuenta si nos encargas el asunto. El presupuesto del encargo se entrega por escrito antes de empezar. [El cliente fija sus tarifas.]</p>
+      <h2>Cancelaciones</h2>
+      <p>Puedes cambiar o cancelar tu cita sin coste hasta {sitio.cancelacionHoras} horas antes. [El cliente decide esta política.]</p>
+      <h2>Secreto profesional</h2>
+      <p>Todo lo que nos cuentes está protegido por el secreto profesional, aunque finalmente no nos encargues el asunto.</p>
+      <h2>Ejercicio profesional</h2>
+      <p>Los abogados del despacho están colegiados y se rigen por el Código Deontológico y las normas de su Colegio. La información de la web es general, no constituye asesoramiento jurídico ni crea una relación abogado-cliente. [El cliente y su asesor revisan estas cláusulas.]</p>
+      </div>
+  </section>
+</Base>

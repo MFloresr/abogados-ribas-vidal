@@ -1,0 +1,44 @@
+{
+ "nombre": "Reclamaciones y consumo",
+ "orden": 5,
+ "foto": "../../assets/fotos/libros-derecho.jpg",
+ "fotoAlt": "Lomos rojizos de libros de derecho en una estantería, con títulos en letras blancas",
+ "resumen": "Deudas, cláusulas abusivas, seguros, bancos y garantías: reclamamos a quien te debe algo.",
+ "queHacemos": [
+  "Reclamación de deudas e impagos",
+  "Cláusulas abusivas en hipotecas y contratos",
+  "Disputas con aseguradoras y bancos",
+  "Reclamaciones de consumo"
+ ],
+ "cuandoAcudir": [
+  "Si has enviado reclamaciones y nadie contesta",
+  "Si el banco o la aseguradora ha rechazado tu reclamación",
+  "Si hay una deuda impagada con papeles que la respaldan"
+ ],
+ "documentos": [
+  "Contratos y facturas",
+  "Comunicaciones con la otra parte",
+  "Justificantes de pago",
+  "Extractos bancarios, si procede"
+ ],
+ "plazos": [
+  "Las deudas prescriben, y los plazos dependen del tipo de reclamación: consulta antes de que pase el tiempo."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Reclamación extrajudicial",
+   "desde": 150,
+   "incluye": "Requerimiento escrito y negociación."
+  },
+  {
+   "concepto": "Reclamación judicial",
+   "desde": 500,
+   "incluye": "Demanda y asistencia hasta la sentencia."
+  },
+  {
+   "concepto": "Cláusula abusiva",
+   "desde": 400,
+   "incluye": "Estudio del contrato y reclamación."
+  }
+ ]
+}

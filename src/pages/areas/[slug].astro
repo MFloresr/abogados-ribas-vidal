@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getAreas } from '../../lib/contenido';
+import { euros } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const a = await getAreas();
+  return a.map((x) => ({ params: { slug: x.id }, props: { x } }));
+}
+const { x } = Astro.props;
+const d = x.data;
+---
+
+<Base titulo={`Abogados de ${d.nombre.toLowerCase()} en Barcelona`} descripcion={d.resumen}>
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/areas/">Áreas</a> / <span aria-current="page">{d.nombre}</span></nav>
+    <header class="cabecera-pagina" style="padding-top:18px">
+      <h1>{d.nombre}</h1>
+      <p>{d.resumen}</p>
+    </header>
+    <div class="ficha">
+      <div>
+        <h2>Qué hacemos</h2>
+        <ul class="lista">{d.queHacemos.map((i) => <li>{i}</li>)}</ul>
+        <h2>Cuándo conviene venir</h2>
+        <ul class="lista">{d.cuandoAcudir.map((i) => <li>{i}</li>)}</ul>
+        <h2>Papeles que conviene reunir</h2>
+        <ul class="lista">{d.documentos.map((i) => <li>{i}</li>)}</ul>
+        <h2>Plazos que debes conocer</h2>
+        <ul class="lista">{d.plazos.map((i) => <li>{i}</li>)}</ul>
+        <h2>Honorarios orientativos</h2>
+        <div class="honorarios">
+          {d.honorarios.map((h) => (
+            <div class="hon-fila"><strong>{h.concepto}</strong><span class="d">{h.incluye}</span><span class="precio num"><small>desde </small>{euros(h.desde)}</span></div>
+          ))}
+        </div>
+        <p class="nota-deonto">Honorarios de ejemplo, sin IVA, y orientativos: se confirman por escrito tras estudiar el caso. No incluyen tasas judiciales, procurador ni peritos.</p>
+      </div>
+      <aside>
+        <figure class="foto-papel" style="margin-bottom:18px"><Image src={d.foto} alt={d.fotoAlt} widths={[400, 700]} sizes="(min-width: 960px) 30vw, 100vw" style="aspect-ratio:4/3" /></figure>
+        <h2>¿Tienes un caso así?</h2>
+        <p>Cuéntanoslo en la primera consulta. Te decimos qué opciones hay, cuánto cuesta y si merece la pena.</p>
+        <p><a class="btn" href={`/primera-consulta/?area=${x.id}`}>Pedir primera consulta</a></p>
+      </aside>
+    </div>
+  </div>
+</Base>

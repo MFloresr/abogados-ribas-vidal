@@ -1,0 +1,44 @@
+{
+ "nombre": "Vivienda y alquiler",
+ "orden": 3,
+ "foto": "../../assets/fotos/palau-companys.jpg",
+ "fotoAlt": "Fachada de piedra con torrecillas y esculturas del Palau de Justícia de Barcelona",
+ "resumen": "Alquileres, comunidades de propietarios, compraventas y desahucios, para inquilinos y propietarios.",
+ "queHacemos": [
+  "Revisión de contratos de alquiler antes de firmar",
+  "Reclamación de la fianza y de rentas impagadas",
+  "Desahucios y oposición a desahucios",
+  "Problemas con la comunidad de propietarios"
+ ],
+ "cuandoAcudir": [
+  "Antes de firmar un contrato de alquiler o compraventa",
+  "Si recibes una demanda de desahucio",
+  "Si el propietario no te devuelve la fianza"
+ ],
+ "documentos": [
+  "Contrato de alquiler o escritura",
+  "Recibos de pago de renta",
+  "Burofax o comunicaciones con la otra parte",
+  "Fotografías del estado de la vivienda"
+ ],
+ "plazos": [
+  "Una demanda de desahucio tiene plazos muy cortos para contestarla: si te llega una, acude el mismo día."
+ ],
+ "honorarios": [
+  {
+   "concepto": "Revisión de contrato",
+   "desde": 150,
+   "incluye": "Informe escrito sobre las cláusulas."
+  },
+  {
+   "concepto": "Reclamación de fianza",
+   "desde": 250,
+   "incluye": "Requerimiento y reclamación."
+  },
+  {
+   "concepto": "Defensa en desahucio",
+   "desde": 600,
+   "incluye": "Contestación a la demanda y asistencia al juicio."
+  }
+ ]
+}

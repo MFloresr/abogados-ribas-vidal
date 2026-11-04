@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Sello from '../components/Sello.astro';
+import AbiertoAhora from '../components/AbiertoAhora.astro';
+import { getAreas, getEquipo, getNotas } from '../lib/contenido';
+import { sitio } from '../lib/sitio';
+import { ORDINAL, euros } from '../lib/util';
+import palau from '../assets/fotos/palau-almogavers.jpg';
+import mazo from '../assets/fotos/mazo.jpg';
+
+const areas = await getAreas();
+const equipo = await getEquipo();
+const notas = (await getNotas()).slice(0, 3);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  telephone: sitio.telefono,
+  email: sitio.email,
+  address: { '@type': 'PostalAddress', streetAddress: sitio.direccion.calle, postalCode: sitio.direccion.cp, addressLocality: sitio.direccion.ciudad, addressCountry: 'ES' },
+};
+---
+
+<Base titulo="Despacho de abogados en Barcelona" jsonld={jsonld}>
+  <section class="portada">
+    <div class="portada__foto"><Image src={palau} alt="Fachada del Palau de Justícia de Barcelona en un día soleado" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" style="width:100%;height:100%" /></div>
+    <div class="contenedor">
+      <div>
+        <h1>Dilo claro, que lo defendemos.</h1>
+        <p>Abogados en Barcelona en familia, laboral, vivienda, herencias, reclamaciones y extranjería. Te explicamos tu caso sin jerga y con el precio por escrito.</p>
+        <p style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="/primera-consulta/">Pedir primera consulta</a><a class="btn btn--linea" href="/plazos/">Calcular un plazo</a></p>
+      </div>
+      <Sello />
+    </div>
+  </section>
+
+  <section class="clausula">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[0]}</p>
+      <h2>Lo que te pasa, primero</h2>
+      <div class="dos dos--desigual">
+        <div>
+          <p class="texto">Antes de hablar de leyes, queremos entender tu situación. Por eso hemos hecho una guía: eliges lo que te pasa y te decimos a qué área pertenece, si corre prisa y qué papeles reunir.</p>
+          <p class="texto"><strong>Algunos plazos son muy cortos.</strong> Para impugnar un despido, por ejemplo, solo hay veinte días hábiles.</p>
+          <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/primera-consulta/">Usar la guía</a><a class="btn btn--linea" href="/plazos/">Calculadora de plazos</a></p>
+        </div>
+        <figure class="foto-papel"><Image src={mazo} alt="Mazo de madera sobre una mesa blanca" widths={[400, 700]} sizes="(min-width: 900px) 40vw, 100vw" style="aspect-ratio:4/3" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[1]}</p>
+      <h2>Áreas de trabajo</h2>
+      <div class="areas">
+        {areas.map((a, i) => (
+          <div class="area">
+            <span class="n">{ORDINAL[i]}</span>
+            <h3><a href={`/areas/${a.id}/`}>{a.data.nombre}</a></h3>
+            <p>{a.data.resumen}</p>
+            <span class="flecha" aria-hidden="true">→</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="clausula clausula--burdeos">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[2]}</p>
+      <h2>Cómo trabajamos</h2>
+      <div style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <div><h3>Presupuesto por escrito</h3><p>Antes de empezar sabes qué incluye y cuánto cuesta. Si cambia, te avisamos.</p></div>
+        <div><h3>Lenguaje claro</h3><p>Te explicamos las opciones y los riesgos sin tecnicismos, y por escrito si lo pides.</p></div>
+        <div><h3>Acuerdo antes que juicio</h3><p>Siempre que sea posible, negociamos. El juicio, cuando no queda otra.</p></div>
+        <div><h3>Sin promesas</h3><p>Nadie puede garantizar un resultado. Sí podemos garantizarte información y dedicación.</p></div>
+      </div>
+      <p class="letra-pequena" style="color:#e8d7a8;margin-top:24px;max-width:70ch">Primera consulta desde {euros(sitio.primeraConsulta)}, que se descuentan de los honorarios si nos encargas el asunto.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[3]}</p>
+      <h2>El equipo</h2>
+      <div class="equipo">
+        {equipo.map((p) => (
+          <article class="persona">
+            <span class="persona__iniciales" aria-hidden="true">{p.data.nombre.split(' ').map((x) => x[0]).join('')}</span>
+            <div><h3>{p.data.nombre}</h3><p class="cargo">{p.data.cargo}</p></div>
+            <p style="margin:0">{p.data.areas}</p>
+          </article>
+        ))}
+      </div>
+      <p><a class="btn btn--linea" href="/equipo/">Conocer al equipo</a></p>
+    </div>
+  </section>
+
+  <section class="clausula clausula--tinta">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[4]}</p>
+      <h2>Notas jurídicas</h2>
+      <div class="entradas">
+        {notas.map((n) => (
+          <article class="entrada">
+            <Image src={n.data.foto} alt={n.data.fotoAlt} widths={[300, 500]} sizes="(min-width: 760px) 240px, 100vw" />
+            <div class="entrada__cuerpo"><p class="entrada__meta">{n.data.categoria} · {n.data.minutos} min</p><h3><a href={`/notas/${n.id}/`}>{n.data.titulo}</a></h3><p>{n.data.resumen}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <div class="contenedor">
+      <p class="num-clausula">Cláusula {ORDINAL[5]}</p>
+      <Preguntas titulo="Preguntas frecuentes" />
+      <p style="margin-top:20px"><AbiertoAhora /></p>
+    </div>
+  </section>
+</Base>
