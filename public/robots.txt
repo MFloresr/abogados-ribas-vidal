@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ribasvidal.example/sitemap-index.xml
+Sitemap: https://abogados-ribas-vidal.vercel.app/sitemap-index.xml
