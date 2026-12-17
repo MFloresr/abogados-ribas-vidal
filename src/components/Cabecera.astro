@@ -1,4 +1,5 @@
 ---
+import Tema from './Tema.astro';
 import { menu } from '../lib/sitio';
 interface Props { ruta: string }
 const { ruta } = Astro.props;
@@ -14,6 +15,7 @@ const sinConsulta = menu.filter((m) => m.href !== '/primera-consulta/');
     </nav>
     <div class="cabecera__acciones">
       <a class="btn btn--latón btn--peq" href="/contacto/">Contacto</a>
+      <Tema />
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú"><span></span></button>
     </div>
   </div>
